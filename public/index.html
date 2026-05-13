@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Popcorn Pals</title>
+  <link rel="icon" type="image/png" href="popcorn.png" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="js-room-status status-toast" aria-live="polite">Status</div>
+
+  <main class="app-shell js-app-shell">
+    <section class="watch-stage">
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline class="js-videoplayer">
+          <source src="MHABS.mp4" type="video/mp4" />
+          <p>Your browser does not support the video tag.</p>
+        </video>
+      </div>
+
+      <section class="join-area js-join-area" aria-label="Join room controls">
+        <button class="hero-join-button js-open-join-panel" type="button">
+          Create / Join Watch Room
+        </button>
+
+        <form class="join-panel js-join-panel is-hidden">
+          <div class="join-panel-header">
+            <h2>Create or Join Room</h2>
+            <p>Enter your name and room code to start watching with friends.</p>
+          </div>
+
+          <label>
+            <span>Name</span>
+            <input placeholder="Name" autocomplete="name" class="js-name" />
+          </label>
+
+          <label>
+            <span>Room code</span>
+            <input placeholder="Room code" autocomplete="off" class="js-room-code" />
+          </label>
+
+          <div class="join-actions">
+            <button class="silver-button js-join-room" type="submit">Enter</button>
+            <button class="ghost-button js-cancel-join" type="button">Cancel</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <aside class="room-sidebar js-room-sidebar" aria-label="Room chat sidebar">
+      <div class="sidebar-topbar">
+        <button class="leave-button js-leave-room" type="button">Leave</button>
+
+        <div class="members-dropdown">
+          <button class="member-toggle js-members-toggle" type="button">
+            <span class="js-member-count">0</span> watching
+            <span class="chevron">⌄</span>
+          </button>
+
+          <div class="members-menu js-members-menu">
+            <p class="room-code-label">Room code</p>
+            <div class="room-code-value js-active-room">—</div>
+
+            <div class="members-box">
+              <h3>Members</h3>
+              <div class="js-member-list member-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="chat-panel">
+        <div class="js-chat-messages chat-messages"></div>
+
+        <form class="chat-composer js-chat-form">
+          <input placeholder="Type a message..." autocomplete="off" class="js-message-input" />
+          <button class="send-button js-send" type="submit">Send</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <script src="socket.io/socket.io.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

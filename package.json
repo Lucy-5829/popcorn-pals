@@ -1,0 +1,14 @@
+{
+    "name": "popcornpals",
+    "version": "1.0.0",
+    "description": "A real-time synchronized video watching platform with chat",
+    "type": "module",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "express": "^5.2.1",
+        "socket.io": "^4.8.3"
+    }
+}
